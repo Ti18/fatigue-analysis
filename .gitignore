@@ -1,0 +1,28 @@
+# Local Python environment and cache
+.venv/
+.venv314/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local application data (never commit real responses)
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary browser-component verification harnesses
+.browser-test*
+.browser_history_check.mjs
+.real_idb_check.py
+.run_browser_checks.py
