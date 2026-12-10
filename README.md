@@ -1,6 +1,6 @@
 # Fatigue Analysis
 
-**Version:** 0.3.5 (responsive dashboard and recommendation-history build)
+**Version:** 0.4.0 (Product & UX Evolution candidate)
 
 Fatigue Analysis is an educational school project about self-reported sleep duration, perceived school workload, entertainment screen time, study-break frequency, and how often a student feels tired during the school day.
 
@@ -20,6 +20,7 @@ fatigue-analysis/
 │   ├── __init__.py
 │   ├── browser_history.py
 │   ├── dashboard.py
+│   ├── recommendations.py
 │   ├── styles.py
 │   ├── translations.py
 │   └── assets/ (dashboard and factor illustrations)
@@ -27,6 +28,7 @@ fatigue-analysis/
 ├── research_report.md
 ├── CHANGELOG.md
 ├── requirements.txt
+├── requirements-dev.txt
 ├── .gitignore
 ├── .streamlit/
 │   └── config.toml
@@ -36,30 +38,61 @@ fatigue-analysis/
     ├── test_database.py
     ├── test_fatigue_logic.py
     ├── test_reporting.py
+    ├── test_recommendations.py
+    ├── test_browser_history_component.py
+    ├── test_browser_history_playwright.py
+    ├── test_frontend_javascript.py
     └── test_app_apptest.py
 ```
 
 ## Run the application
 
-Use Python 3.10 or newer.
+**Recommended local runtime for this build: CPython 3.14.x on Windows 11.** The CI workflow also checks Python 3.12. The complete dependency set must be installed before the first launch; an internet connection is needed for this one-time setup.
 
-### Windows
+### Windows 11 / PowerShell — Python 3.14
 
 1. Extract the ZIP into a normal folder.
-2. Double-click **`Start Fatigue Analysis.bat`**. On the first launch it creates a Python environment and installs the required packages (an internet connection is needed for this one-time installation).
-3. The application opens in your browser. In the Overview or History tab, choose **Enable browser history** once. The choice is kept in this browser profile; no launch flags or account are required.
+2. Open PowerShell in that folder.
+3. Run these commands once to create an isolated environment and install dependencies:
 
-### macOS or Linux
+```powershell
+py -3.14 --version
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
 
-Extract the ZIP, open a terminal in the project folder, and run `./start_local.sh`. On first launch it creates a Python environment and installs dependencies; later launches start the app directly.
-
-### Run manually
+4. Start the app:
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
+5. In Overview or History, choose **Enable browser history** only on a trusted personal browser profile. You can still use the questionnaire without enabling history.
+
+You can also double-click **`Start Fatigue Analysis.bat`**. The launcher checks for Python 3.14 and creates the `.venv` environment on first use.
+
+### macOS or Linux
+
+Extract the ZIP, open a terminal in the project folder, and run `./start_local.sh`. On first launch it creates a Python environment and installs dependencies; later launches start the app directly.
+
+### Run tests
+
+Install development tools and the Chromium browser once:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+.\.venv\Scripts\python.exe -m pytest -q -rs
+```
+
+The development requirements add Playwright for browser-local IndexedDB integration tests. They are not needed just to run the application.
+
 The same browser-history feature works for local runs and a hosted Streamlit site. There is no separate "local history" launcher mode.
+
+## How answers are processed
+
+The current questionnaire answers are sent to the Streamlit Python process so the app can calculate and display the result. If the visitor separately opts in to browser history, a copy of the result is then stored in IndexedDB in the current browser profile. Earlier saved history is read and displayed by the browser component; it is not sent back to Python just to render the History tab. This is not an account, shared response database, or cross-device sync.
 
 ## Browser history and privacy
 
@@ -81,7 +114,7 @@ SQLite code remains in `database.py` only for legacy local installations and its
 
 ## Automated checks
 
-A GitHub Actions workflow runs Python compilation and the complete pytest suite on pushes and pull requests using Python 3.11 and 3.12. The two Streamlit AppTest checks run when the Streamlit dependency is installed; they are not intended to be silently skipped in the hosted CI environment.
+The GitHub Actions workflow checks Python compilation and the test suite on Python 3.12 and 3.14. It installs the development requirements and Chromium so Streamlit AppTest, JavaScript syntax, and browser-local IndexedDB checks can run in CI. A sandbox or local environment without Streamlit, Chromium, or local-origin access may skip the corresponding integration checks; those skips must be reviewed rather than treated as passes.
 
 ## Publishing on GitHub and Streamlit Community Cloud
 
@@ -195,4 +228,4 @@ No real student research collection, public shared response database, account sy
 
 ## Dependencies
 
-`requirements.txt` defines supported version ranges for Streamlit, Pandas, fpdf2, and pytest. The ranges are not a fully resolved lockfile; record the exact versions used in the final school submission after a successful local installation and test run.
+`requirements.txt` contains the application runtime dependencies. `requirements-dev.txt` adds pytest and Playwright for development checks. These files use supported version ranges rather than a fully resolved lockfile; record the exact versions used in the final school submission after a successful Python 3.14 installation and test run.

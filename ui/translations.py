@@ -278,6 +278,7 @@ TEXT["en"].update({
     "eyebrow": "STUDENT WELLBEING PROJECT",
     "lead": "A simple way to reflect on sleep, study habits, and how often you feel tired during the school day.",
     "questionnaire_subtitle": "Answer five short questions about a typical school day. There are no right or wrong answers.",
+    "questionnaire_integrity_note": "Answer based on your experience during the past 7 days. The questionnaire is for reflection, not diagnosis.",
     "progress_title": "Your progress",
     "progress_label": "{count} of 5 questions answered",
     "workload_values": {1: "1 · Very low", 2: "2 · Low", 3: "3 · Moderate", 4: "4 · High", 5: "5 · Very high"},
@@ -322,6 +323,7 @@ TEXT["ru"].update({
     "eyebrow": "УЧЕБНЫЙ ПРОЕКТ О САМОЧУВСТВИИ",
     "lead": "Простой способ обратить внимание на сон, учебные привычки и частоту ощущения усталости в течение учебного дня.",
     "questionnaire_subtitle": "Ответьте на пять коротких вопросов об обычном учебном дне. Здесь нет правильных или неправильных ответов.",
+    "questionnaire_integrity_note": "Отвечайте, опираясь на свой опыт за последние 7 дней. Анкета предназначена для самоанализа, а не для диагностики.",
     "progress_title": "Ваш прогресс",
     "progress_label": "Отвечено вопросов: {count} из 5",
     "workload_values": {1: "1 · Очень низкая", 2: "2 · Низкая", 3: "3 · Средняя", 4: "4 · Высокая", 5: "5 · Очень высокая"},
@@ -379,7 +381,7 @@ TEXT["en"].update({
     "not_saved_success": "Your result is ready. It has not been saved.",
     "about_heading": "About this tool",
     "about_text": "Fatigue Analysis is an educational school project created by a team of three students. It helps users reflect on self-reported routines and how often they feel tired during the school day. It is not a medical product.",
-    "app_version": "Version {version} · School review build",
+    "app_version": "Version {version} · Product & UX Evolution candidate",
     "research_question": "Research question",
     "research_question_text": "How are self-reported sleep duration, perceived school workload, entertainment screen time, and study-break frequency associated with self-reported daytime fatigue among secondary-school students?",
     "research_plan_download": "Download the research outline",
@@ -497,7 +499,7 @@ TEXT["ru"].update({
     "not_saved_success": "Результат готов. Он не был сохранён.",
     "about_heading": "О проекте",
     "about_text": "Fatigue Analysis — учебный проект команды из трёх школьников. Он помогает обратить внимание на привычки и частоту собственного ощущения усталости в течение учебного дня. Это не медицинский продукт.",
-    "app_version": "Версия {version} · Сборка для проверки преподавателем",
+    "app_version": "Версия {version} · Кандидат Product & UX Evolution",
     "research_question": "Исследовательский вопрос",
     "research_question_text": "Как связаны самооценка продолжительности сна, учебной нагрузки, экранного времени для развлечений и частоты перерывов с частотой ощущения усталости у учащихся старших классов?",
     "research_plan_download": "Скачать план исследования",
@@ -600,6 +602,9 @@ TEXT["ru"].update({
 })
 
 TEXT["en"].update({
+    "csv_language": "Export language",
+    "pdf_app_version": "Application version",
+    "pdf_page": "Page",
     "method_note": "Note",
     "factor_details": "See how this factor score was assigned",
     "disclaimer_heading": "Important limitations",
@@ -615,6 +620,9 @@ TEXT["en"].update({
     "break_score_values": {1: 0, 2: 0, 3: 1, 4: 2, 5: 2},
 })
 TEXT["ru"].update({
+    "csv_language": "Язык выгрузки",
+    "pdf_app_version": "Версия приложения",
+    "pdf_page": "Страница",
     "method_note": "Примечание",
     "factor_details": "Посмотреть, как рассчитана оценка фактора",
     "disclaimer_heading": "Важные ограничения",
@@ -780,3 +788,106 @@ TEXT["ru"].update({
     "record_compare_higher": "В последней записи балл частоты самостоятельно отмечаемой усталости выше предыдущего на {amount} пункт(а). Это сравнение выбранных ответов, а не оценка здоровья.",
     "record_compare_same": "В последней и предыдущей записях совпадает балл частоты самостоятельно отмечаемой усталости.",
 })
+
+# Structured presentation copy for the 0.4.0 recommendation cards.
+# These additions describe the rule that selected an idea; they do not change scoring.
+_RECOMMENDATION_FIRST_STEPS = {
+    "en": {
+        "rec_sleep": "Write down the bedtime and wake-up time that currently feels realistic on a school night.",
+        "rec_workload": "List the tasks on your mind and split one of them into two or three smaller actions.",
+        "rec_screen_time": "For one typical day, notice which entertainment activities take most of your screen time.",
+        "rec_breaks": "Choose one natural stopping point in a longer study session where a short pause could fit.",
+        "rec_general_week": "Make one brief, non-identifying note about how a school day felt on a few different days.",
+        "rec_general_change": "Choose one small adjustment that feels practical to try for a few days.",
+        "rec_general_support": "If tiredness continues or interferes with daily life, think of a trusted adult you could talk with.",
+        "rec_sleep_consistency": "Choose one small part of your evening routine that you could keep reasonably consistent.",
+        "rec_sleep_evening": "Prepare one school item earlier in the evening so the end of the day feels less rushed.",
+        "rec_sleep_review": "Notice whether your sleep schedule differs between school nights and days off, without judging it.",
+        "rec_workload_priorities": "Write down your current tasks and mark the one with the nearest deadline or clearest next action.",
+        "rec_workload_review": "Write down one part of your current study routine that already feels manageable.",
+        "rec_screen_transition": "Choose a simple cue for switching from entertainment to the school task you want to start.",
+        "rec_screen_awareness": "Notice when entertainment screen use happens during one typical day; no change is required.",
+        "rec_break_transition": "Choose a natural stopping point, such as finishing one exercise, to remind yourself to pause.",
+        "rec_breaks_plan": "Notice what helps you return to your work after a pause and keep that part of your routine.",
+        "rec_general_prepare": "Write down the first small action for your next study session before you finish the current one.",
+        "rec_general_reflect": "Write one thing you directly noticed and, separately, one possible explanation.",
+        "rec_general_ask_help": "Turn one unclear assignment instruction or deadline into a specific question for someone who can help.",
+    },
+    "ru": {
+        "rec_sleep": "Запишите время отхода ко сну и пробуждения, которое сейчас выглядит реалистичным в учебный день.",
+        "rec_workload": "Перечислите дела, о которых думаете, и разделите одно из них на две-три небольшие задачи.",
+        "rec_screen_time": "В течение одного обычного дня обратите внимание, какие развлечения занимают больше всего экранного времени.",
+        "rec_breaks": "Выберите естественный момент во время длительного занятия, когда можно сделать короткую паузу.",
+        "rec_general_week": "В несколько разных учебных дней сделайте короткую заметку о том, как прошёл день, не записывая личные данные.",
+        "rec_general_change": "Выберите одно небольшое изменение, которое реально попробовать в течение нескольких дней.",
+        "rec_general_support": "Если усталость сохраняется или мешает повседневной жизни, подумайте, с каким взрослым, которому доверяете, можно поговорить.",
+        "rec_sleep_consistency": "Выберите одну небольшую часть вечернего распорядка, которую получится поддерживать более-менее регулярно.",
+        "rec_sleep_evening": "Подготовьте одну необходимую для школы вещь заранее, чтобы конец дня был менее суматошным.",
+        "rec_sleep_review": "Без самооценки отметьте, отличается ли режим сна в учебные дни и выходные.",
+        "rec_workload_priorities": "Запишите текущие задания и отметьте то, у которого ближайший срок или самый понятный следующий шаг.",
+        "rec_workload_review": "Запишите одну часть учебного распорядка, которая уже кажется посильной.",
+        "rec_screen_transition": "Выберите простой сигнал, который поможет переключиться с развлечений на выбранное учебное задание.",
+        "rec_screen_awareness": "В течение одного обычного дня замечайте, когда используете экраны для развлечений; ничего менять не обязательно.",
+        "rec_break_transition": "Выберите естественный момент, например завершение одного упражнения, который будет напоминать о паузе.",
+        "rec_breaks_plan": "Обратите внимание, что помогает возвращаться к занятиям после паузы, и сохраните эту часть распорядка.",
+        "rec_general_prepare": "Перед завершением текущего занятия запишите первое небольшое действие для следующего раза.",
+        "rec_general_reflect": "Отдельно запишите одно непосредственное наблюдение и одно возможное объяснение.",
+        "rec_general_ask_help": "Превратите одну непонятную инструкцию или дату сдачи в конкретный вопрос человеку, который может помочь.",
+    },
+}
+
+for _lang, _first_steps in _RECOMMENDATION_FIRST_STEPS.items():
+    TEXT[_lang].update({
+        "recommendation_first_steps": _first_steps,
+        "recommendation_why_factor": (
+            "This idea is linked to your answer for {factor}: {answer}. It does not mean that this factor caused fatigue."
+            if _lang == "en" else
+            "Эта идея связана с вашим ответом о параметре «{factor}»: {answer}. Это не означает, что данный фактор вызвал усталость."
+        ),
+        "recommendation_why_support": (
+            "You selected “{answer}” for how often you felt tired. This suggestion is a general reminder to seek a conversation if the feeling persists."
+            if _lang == "en" else
+            "В вопросе о частоте усталости вы выбрали вариант «{answer}». Это общее напоминание о возможности поговорить с человеком, которому вы доверяете, если ощущение сохраняется."
+        ),
+        "recommendation_why_general": (
+            "This is a general reflection idea included as a practical option. It is not based on a diagnosis or a claim about the cause of fatigue."
+            if _lang == "en" else
+            "Это общая идея для самоанализа, предложенная как практический вариант. Она не основана на диагнозе или утверждении о причине усталости."
+        ),
+        "recommendation_step_label": "A small first step" if _lang == "en" else "Небольшой первый шаг",
+        "recommendation_reason_label": "Why this idea is shown" if _lang == "en" else "Почему показана эта идея",
+        "recommendation_details_label": "More context" if _lang == "en" else "Подробнее",
+        "result_explanation_heading": "How to read this result" if _lang == "en" else "Как понимать результат",
+        "factor_scores_note": (
+            "Each routine factor has its own project score (0–2). These scores are not added to the overall fatigue-frequency score."
+            if _lang == "en" else
+            "У каждого фактора есть отдельная проектная оценка (0–2). Эти оценки не складываются в общий балл частоты усталости."
+        ),
+        "chart_sample_note": (
+            "Saved check-ins: {entries}. Days with records: {days}. This is a personal description, not a research sample."
+            if _lang == "en" else
+            "Сохранённых заполнений: {entries}. Дней с данными: {days}. Это личное описание, а не исследовательская выборка."
+        ),
+        "processing_notice": (
+            "Your current answers are sent to the Streamlit app process for scoring and result generation. Browser history is a separate optional feature: only after your consent, a copy of the result is stored in IndexedDB in this browser profile (detailed entries up to 7 days; daily summaries up to 30 days). It is not an account or cross-device sync."
+            if _lang == "en" else
+            "Текущие ответы передаются процессу приложения Streamlit для расчёта и формирования результата. История браузера — отдельная необязательная функция: только после вашего согласия копия результата сохраняется в IndexedDB этого профиля браузера (подробные записи — до 7 дней, дневные сводки — до 30 дней). Это не аккаунт и не синхронизация между устройствами."
+        ),
+        "faq_processing_q": "Are my current answers processed on this device only?" if _lang == "en" else "Текущие ответы обрабатываются только на моём устройстве?",
+        "faq_processing_a": (
+            "No. The current answers are sent to the Streamlit Python process so it can calculate and display the result. If you opt in to browser history, a copy of the result is then stored in IndexedDB in the current browser profile. Previously saved history is read and displayed in the browser component."
+            if _lang == "en" else
+            "Нет. Текущие ответы передаются Python-процессу Streamlit, чтобы приложение рассчитало и показало результат. Если вы включили историю, копия результата затем сохраняется в IndexedDB текущего профиля браузера. Ранее сохранённая история читается и отображается в браузерном компоненте."
+        ),
+    })
+
+TEXT["ru"]["browser_history_notice"] = TEXT["ru"]["processing_notice"]
+TEXT["en"]["browser_history_notice"] = TEXT["en"]["processing_notice"]
+TEXT["ru"]["faq_storage_a"] = (
+    "История сохраняется в IndexedDB текущего профиля браузера только после явного согласия. Подробные ответы хранятся до 7 дней, дневные сводки — до 30 дней. История не записывается в общую базу приложения и не синхронизируется между устройствами. Другие люди с доступом к этому профилю могут увидеть записи. Очистка данных браузера может удалить историю."
+)
+TEXT["en"]["faq_storage_a"] = (
+    "History is stored in IndexedDB in the current browser profile only after explicit consent. Detailed answers are retained for up to 7 days and daily summaries for up to 30 days. History is not written to the app's shared database and does not sync across devices. Anyone with access to this browser profile may view the entries. Clearing browser data may remove the history."
+)
+TEXT["ru"]["faq_items"] = [*TEXT["ru"]["faq_items"], (TEXT["ru"]["faq_processing_q"], TEXT["ru"]["faq_processing_a"])]
+TEXT["en"]["faq_items"] = [*TEXT["en"]["faq_items"], (TEXT["en"]["faq_processing_q"], TEXT["en"]["faq_processing_a"])]

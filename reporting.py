@@ -5,6 +5,10 @@ from pathlib import Path
 from typing import Any
 
 from ui.translations import TEXT
+from ui.recommendations import recommendation_presentation
+
+
+REPORT_VERSION = "0.4.0"
 
 
 def _build_result_csv(
@@ -25,10 +29,14 @@ def _build_result_csv(
     possible_factors = ", ".join(
         text["factor_labels"][item["key"]] for item in analysis["possible_factors"]
     ) or text["no_factors"]
-    recommendations = " | ".join(
-        text["recommendation_text"][item["id"]]
-        for item in analysis["recommendations"]
-    )
+    recommendation_rows: list[tuple[str, str]] = []
+    for index, item in enumerate(analysis["recommendations"], start=1):
+        details = recommendation_presentation(item["id"], responses, language)
+        recommendation_rows.extend([
+            (f"{text['recommendations']} {index}: {details['title']}", details["details"]),
+            (f"{text['recommendation_reason_label']} {index}", details["why"]),
+            (f"{text['recommendation_step_label']} {index}", details["first_step"]),
+        ])
     completed_label = ""
     if completed_at:
         try:
@@ -38,6 +46,7 @@ def _build_result_csv(
     next_step_label = text["recommendation_titles"].get(next_step_id, "") if next_step_id else ""
     rows = [
         (text["csv_exported_at"], datetime.now(timezone.utc).isoformat(timespec="seconds")),
+        (text["csv_language"], "English" if language == "en" else "Русский"),
         (text["csv_completed_at"], completed_label),
         (text["csv_next_step"], next_step_label),
         (text["csv_sleep"], text["sleep_options"][responses["sleep_band"]]),
@@ -52,7 +61,7 @@ def _build_result_csv(
         (text["csv_factor_screen"], factor_scores["screen_time"]),
         (text["csv_factor_breaks"], factor_scores["breaks"]),
         (text["csv_possible_factors"], possible_factors),
-        (text["csv_recommendations"], recommendations),
+        *recommendation_rows,
     ]
     buffer = io.StringIO(newline="")
     writer = csv.writer(buffer)
@@ -108,8 +117,20 @@ def _build_result_pdf(
 
     text = TEXT[language]
     regular_font, bold_font = fonts
-    pdf = FPDF(format="A4")
-    pdf.set_auto_page_break(auto=True, margin=16)
+    class ReportPDF(FPDF):
+        def footer(self):
+            self.set_y(-12)
+            self.set_font("AppSans", "", 8)
+            self.set_text_color(90, 112, 104)
+            self.cell(
+                0,
+                5,
+                f"Fatigue Analysis {REPORT_VERSION}  ·  {text['pdf_page']} {self.page_no()}",
+                align="C",
+            )
+
+    pdf = ReportPDF(format="A4")
+    pdf.set_auto_page_break(auto=True, margin=18)
     pdf.set_margins(16, 16, 16)
     pdf.add_font("AppSans", style="", fname=str(regular_font))
     pdf.add_font("AppSans", style="B", fname=str(bold_font))
@@ -123,6 +144,7 @@ def _build_result_pdf(
     created_label = datetime.now().astimezone().strftime(text["pdf_date_format"])
     pdf.set_font("AppSans", "", 9)
     pdf.multi_cell(0, 6, f"{text['pdf_created_at']}: {created_label}", new_x="LMARGIN", new_y="NEXT")
+    pdf.multi_cell(0, 6, f"{text['pdf_app_version']}: {REPORT_VERSION}", new_x="LMARGIN", new_y="NEXT")
     if completed_at:
         try:
             completed_label = datetime.fromisoformat(completed_at).astimezone().strftime(text["ui_date_format"])
@@ -160,12 +182,23 @@ def _build_result_pdf(
         answer, points, _ = _factor_answer_and_points(key, responses, language)
         factor_lines.append(f"{text['factor_labels'][key]}: {answer} — {points} / 2")
     section(text["factor_scores"], factor_lines)
-    rec_lines = [f"{text['recommendation_titles'][item['id']]}: {text['recommendation_text'][item['id']]}" for item in analysis["recommendations"]]
+    rec_lines: list[str] = []
+    for index, item in enumerate(analysis["recommendations"], start=1):
+        details = recommendation_presentation(item["id"], responses, language)
+        rec_lines.extend([
+            f"{index}. {details['title']}",
+            f"{text['recommendation_reason_label']}: {details['why']}",
+            f"{text['recommendation_step_label']}: {details['first_step']}",
+            details["details"],
+        ])
     section(text["recommendations"], rec_lines)
     if next_step_id and next_step_id in text["recommendation_titles"]:
+        details = recommendation_presentation(next_step_id, responses, language)
         section(text["pdf_next_step"], [
-            text["recommendation_titles"][next_step_id],
-            text["recommendation_text"][next_step_id],
+            details["title"],
+            f"{text['recommendation_reason_label']}: {details['why']}",
+            f"{text['recommendation_step_label']}: {details['first_step']}",
+            details["details"],
         ])
     section(text["method_heading"], [text["method_total"], text["method_factors"], text["method_no_causation"], text["sleep_over_10_note"]])
     section(text["disclaimer_heading"], [text["disclaimer"]])

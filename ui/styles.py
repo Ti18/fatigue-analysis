@@ -10,12 +10,16 @@ def apply_styles(theme: str = "Light", text_size: str = "Standard", density: str
             "bg": "#14221F", "card": "#1D302B", "ink": "#EDF5F0",
             "muted": "#C0D0C8", "teal": "#70C5B7", "soft": "#29483F",
             "border": "#39564D", "header": "rgba(20, 34, 31, .94)",
+            "success_bg": "#29483F", "success_ink": "#D5F2E6",
+            "warning_bg": "#423A28", "warning_ink": "#F0D9A8",
         }
     else:
         palette = {
             "bg": "#F4F7F2", "card": "#FFFFFF", "ink": "#20352F",
             "muted": "#52685F", "teal": "#167C80", "soft": "#DDEEE8",
             "border": "#D7E3DB", "header": "rgba(244, 247, 242, .94)",
+            "success_bg": "#E1F2E9", "success_ink": "#17654E",
+            "warning_bg": "#F7EEDB", "warning_ink": "#72551F",
         }
     font_size = "1.05rem" if text_size == "Large" else "1rem"
     top_padding = "1.35rem" if density == "Compact" else "1.8rem"
@@ -29,6 +33,8 @@ def apply_styles(theme: str = "Light", text_size: str = "Standard", density: str
             --app-teal: {palette['teal']}; --app-soft: {palette['soft']};
             --app-border: {palette['border']}; --app-font-size: {font_size};
             --app-card-padding: {card_padding};
+            --app-success-bg: {palette['success_bg']}; --app-success-ink: {palette['success_ink']};
+            --app-warning-bg: {palette['warning_bg']}; --app-warning-ink: {palette['warning_ink']};
         }}
         .stApp, [data-testid="stAppViewContainer"] {{ background: var(--app-bg); color: var(--app-ink); font-size: var(--app-font-size); }}
         [data-testid="stHeader"] {{ background: {palette['header']}; }}
@@ -43,8 +49,8 @@ def apply_styles(theme: str = "Light", text_size: str = "Standard", density: str
         .last-visit-chip {{ display: inline-flex; gap: .55rem; align-items: center; padding: .65rem .9rem; margin: .3rem 0 .7rem; border: 1px solid var(--app-border); border-radius: 999px; background: var(--app-card); color: var(--app-muted); font-size: .9rem; }}
         .visit-dot {{ width: .55rem; height: .55rem; border-radius: 50%; display: inline-block; background: var(--app-teal); box-shadow: 0 0 0 4px var(--app-soft); }}
         .storage-pill {{ display: inline-block; font-size: .78rem; font-weight: 750; padding: .35rem .7rem; border-radius: 999px; }}
-        .storage-pill-on {{ color: #17654E; background: #E1F2E9; }}
-        .storage-pill-off {{ color: #876A31; background: #F7EEDB; }}
+        .storage-pill-on {{ color: var(--app-success-ink); background: var(--app-success-bg); }}
+        .storage-pill-off {{ color: var(--app-warning-ink); background: var(--app-warning-bg); }}
         .app-header-mark {{ display:flex; justify-content:center; align-items:center; gap:.75rem; min-height:4rem; border-radius:16px; background:var(--app-soft); color:var(--app-teal); font-weight:850; letter-spacing:.12em; font-size:.72rem; }}
         .app-header-mark-leaf {{ font-size:2rem; line-height:1; }}
         .overview-metric-card {{ height:100%; min-height:112px; padding:.75rem 1rem; border:1px solid var(--app-border); border-radius:17px; background:var(--app-card); }}
@@ -72,6 +78,9 @@ def apply_styles(theme: str = "Light", text_size: str = "Standard", density: str
         .app-muted {{ color: var(--app-muted); line-height: 1.55; }}
         .app-section-kicker {{ color: var(--app-teal); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }}
         .app-result-card {{ border: 1px solid var(--app-border); border-radius: 18px; padding: 1.15rem; background: var(--app-card); min-height: 100%; }}
+        .app-result-section {{ color: var(--app-ink); font-weight: 760; letter-spacing: -.015em; margin: .35rem 0 .65rem; }}
+        .app-result-card [data-testid="stMetricValue"] {{ overflow-wrap: anywhere; }}
+        .app-next-step p {{ line-height: 1.6; }}
         .app-result-card p {{ color: var(--app-muted); line-height: 1.55; }}
         .app-next-step {{ border: 1px solid var(--app-border); border-left: 4px solid var(--app-teal); border-radius: 15px; padding: 1rem 1.15rem; margin: .75rem 0; background: var(--app-soft); animation: appFadeUp .28s ease both; }}
         .app-next-step h4 {{ margin: .35rem 0 .45rem; color: var(--app-ink); }}
@@ -104,6 +113,7 @@ def apply_styles(theme: str = "Light", text_size: str = "Standard", density: str
         .stCaption, [data-testid="stCaptionContainer"] {{ color: var(--app-muted); }}
         a {{ color: var(--app-teal); }}
         *:focus-visible {{ outline: 3px solid var(--app-teal) !important; outline-offset: 2px !important; }}
+        button:focus-visible, input:focus-visible, [role="combobox"]:focus-visible {{ outline: 3px solid var(--app-teal) !important; outline-offset: 3px !important; }}
         @keyframes appFadeUp {{ from {{ opacity: 0; transform: translateY(7px); }} to {{ opacity: 1; transform: translateY(0); }} }}
         div[data-testid="stVerticalBlockBorderWrapper"] {{ transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }}
         div.stButton > button, div.stDownloadButton > button {{ transition: transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease; }}

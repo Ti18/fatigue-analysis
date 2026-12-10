@@ -10,12 +10,13 @@ from fatigue_logic import analyze_responses
 from reporting import _build_result_csv, _build_result_pdf, _factor_answer_and_points
 from ui.styles import apply_styles
 from ui.translations import TEXT
+from ui.recommendations import recommendation_presentation
 from ui.dashboard import DASHBOARD_TEXT
 from ui.browser_history import render_browser_history, render_browser_overview
 
 st.set_page_config(page_title="Fatigue Analysis", page_icon="🌿", layout="wide")
 
-APP_VERSION = "0.3.5"
+APP_VERSION = "0.4.0"
 
 
 def _build_scoring_table(language: str) -> pd.DataFrame:
@@ -35,59 +36,71 @@ def _build_scoring_table(language: str) -> pd.DataFrame:
 
 
 def show_result(analysis: dict[str, Any], language: str, responses: dict[str, Any]) -> None:
-    """Render a wide, scan-friendly result dashboard for the current session."""
+    """Render a scan-friendly result view without changing the scoring method."""
     text = TEXT[language]
     st.subheader(text["result_heading"])
     st.caption(text["result_intro"])
 
-    score_col, context_col = st.columns([1, 1.65], gap="large")
+    # Keep the self-reported fatigue-frequency score visually separate from
+    # the four descriptive routine-factor mappings.
+    score_col, explanation_col = st.columns([1, 1.65], gap="large")
     with score_col:
         with st.container(border=True):
-            st.markdown(f"<div class='app-section-kicker'>{text['fatigue_level']}</div>", unsafe_allow_html=True)
+            st.markdown(
+                f"<div class='app-section-kicker'>{text['fatigue_level']}</div>",
+                unsafe_allow_html=True,
+            )
             st.markdown(
                 f"<div class='result-level'>{text['fatigue_levels'][analysis['fatigue_level']]}</div>",
                 unsafe_allow_html=True,
             )
-            st.caption(f"{text['fatigue_score']}: {analysis['fatigue_score']} / 4")
+            st.metric(text["fatigue_score"], f"{analysis['fatigue_score']} / 4")
             st.progress(analysis["fatigue_score"] / 4)
-    with context_col:
+    with explanation_col:
         with st.container(border=True):
-            st.markdown(f"**{text['result_intro']}**")
+            st.markdown(f"#### {text['result_explanation_heading']}")
             st.write(text["score_context"])
+            st.caption(text["factor_scores_note"])
             st.caption(text["method_no_causation"])
 
     st.markdown(f"#### {text['factor_scores']}")
     factor_keys = ("sleep", "workload", "screen_time", "breaks")
     factor_columns = st.columns(4, gap="medium")
-    for column, key in zip(factor_columns, factor_keys):
-        answer, points, reason = _factor_answer_and_points(key, responses, language)
+    for column, factor_key in zip(factor_columns, factor_keys):
+        answer, points, rule_note = _factor_answer_and_points(factor_key, responses, language)
         with column:
             with st.container(border=True):
-                st.metric(text["factor_labels"][key], f"{points} / 2")
+                st.metric(text["factor_labels"][factor_key], f"{points} / 2")
                 st.caption(answer)
                 with st.expander(text["factor_details"]):
                     st.write(f"**{text['factor_rule']}:** {points} / 2")
-                    st.write(reason)
+                    st.write(rule_note)
 
-    factor_col, recommendations_col = st.columns([.9, 1.5], gap="large")
-    with factor_col:
-        st.markdown(f"#### {text['possible_factors']}")
-        with st.container(border=True):
-            if analysis["possible_factors"]:
-                for factor in analysis["possible_factors"]:
-                    st.markdown(f"**{text['factor_labels'][factor['key']]}** · {factor['score']} / 2")
-            else:
-                st.info(text["no_factors"])
-            st.caption(text["method_no_causation"])
-    with recommendations_col:
-        st.markdown(f"#### {text['recommendations']}")
-        recommendation_columns = st.columns(3, gap="medium")
-        for column, recommendation in zip(recommendation_columns, analysis["recommendations"]):
-            rec_id = recommendation["id"]
-            with column:
-                with st.container(border=True):
-                    st.markdown(f"**{text['recommendation_titles'][rec_id]}**")
-                    st.write(text["recommendation_text"][rec_id])
+    st.markdown(f"#### {text['possible_factors']}")
+    with st.container(border=True):
+        if analysis["possible_factors"]:
+            for factor in analysis["possible_factors"]:
+                st.markdown(
+                    f"**{text['factor_labels'][factor['key']]}** · {factor['score']} / 2"
+                )
+        else:
+            st.info(text["no_factors"])
+        st.caption(text["method_no_causation"])
+
+    st.markdown(f"#### {text['recommendations']}")
+    recommendation_columns = st.columns(3, gap="medium")
+    for column, recommendation in zip(recommendation_columns, analysis["recommendations"]):
+        rec_id = recommendation["id"]
+        presentation = recommendation_presentation(rec_id, responses, language)
+        with column:
+            with st.container(border=True):
+                st.markdown(f"**{presentation['title']}**")
+                st.caption(text["recommendation_reason_label"])
+                st.write(presentation["why"])
+                st.markdown(f"**{text['recommendation_step_label']}**")
+                st.write(presentation["first_step"])
+                with st.expander(text["recommendation_details_label"]):
+                    st.write(presentation["details"])
 
     with st.container(border=True):
         st.markdown(f"#### {text['next_step_heading']}")
@@ -100,8 +113,7 @@ def show_result(analysis: dict[str, Any], language: str, responses: dict[str, An
             key="next_step_choice",
         )
         confirmed_id = st.session_state.get("chosen_next_step")
-        # Changing the dropdown invalidates the previous confirmation. The new
-        # description is deliberately hidden until the user confirms the choice.
+        # Changing the dropdown invalidates the previous confirmation.
         if confirmed_id and confirmed_id != selected_id:
             st.session_state.pop("chosen_next_step", None)
             st.session_state.pop("next_step_tried", None)
@@ -112,10 +124,12 @@ def show_result(analysis: dict[str, Any], language: str, responses: dict[str, An
                 st.session_state["next_step_tried"] = False
                 st.rerun()
         else:
+            presentation = recommendation_presentation(selected_id, responses, language)
             st.markdown(
                 f"<div class='app-next-step'><div class='app-section-kicker'>{text['next_step_confirmed']}</div>"
-                f"<h4>{text['recommendation_titles'][selected_id]}</h4>"
-                f"<p>{text['recommendation_text'][selected_id]}</p></div>",
+                f"<h4>{presentation['title']}</h4>"
+                f"<p><strong>{text['recommendation_step_label']}</strong><br>{presentation['first_step']}</p>"
+                f"<p>{presentation['details']}</p></div>",
                 unsafe_allow_html=True,
             )
             st.caption(text["next_step_saved"])
@@ -179,7 +193,7 @@ def _reset_questionnaire() -> None:
         "question_break_frequency", "question_fatigue_frequency",
         "reflection_time_choice", "reflection_focus_choice", "reflection_support_choice",
         "latest_responses", "latest_analysis", "latest_completed_at", "latest_entry_id",
-        "browser_saved_entry_id", "browser_saved_next_step_id", "chosen_next_step", "next_step_tried",
+        "browser_saved_entry_id", "browser_saved_next_step_id", "browser_save_skipped_entry_id", "chosen_next_step", "next_step_tried",
     ):
         st.session_state.pop(key, None)
 
@@ -191,6 +205,7 @@ def _clear_result_only() -> None:
     st.session_state.pop("latest_entry_id", None)
     st.session_state.pop("browser_saved_entry_id", None)
     st.session_state.pop("browser_saved_next_step_id", None)
+    st.session_state.pop("browser_save_skipped_entry_id", None)
     st.session_state.pop("chosen_next_step", None)
     st.session_state.pop("next_step_tried", None)
 
@@ -199,6 +214,7 @@ def questionnaire(language: str) -> None:
     text = TEXT[language]
     st.header(text["questionnaire"])
     st.markdown(f"<p class='app-lead'>{text['questionnaire_subtitle']}</p>", unsafe_allow_html=True)
+    st.caption(text["questionnaire_integrity_note"])
 
     sleep_band = st.session_state.get("question_sleep_band")
     workload_level = st.session_state.get("question_workload_level")
@@ -409,7 +425,7 @@ def main() -> None:
             unsafe_allow_html=True,
         )
 
-    st.info(text["browser_history_notice"], icon="💾")
+    st.info(text["browser_history_notice"], icon="🔒")
 
     overview_tab, questionnaire_tab, history_tab, about_tab = st.tabs([
         dash_text["nav_overview"],
@@ -446,7 +462,7 @@ def main() -> None:
         render_browser_overview(language, record=record_to_save, theme=theme)
         if latest_entry_id and st.session_state.get("browser_saved_entry_id") == latest_entry_id:
             st.success(text["browser_saved_success"])
-        elif record_to_save:
+        elif record_to_save and st.session_state.get("browser_save_skipped_entry_id") != latest_entry_id:
             st.caption(text["browser_saving_pending"])
 
     with history_tab:
