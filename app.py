@@ -358,16 +358,16 @@ def about_section(language: str) -> None:
     info_left, info_right = st.columns(2, gap="large")
     with info_left:
         with st.container(border=True):
-            st.markdown(f"#### {text['research_question']}")
+            st.markdown(f"### {text['research_question']}")
             st.write(text["research_question_text"])
             st.caption(text["about_scope_note"])
     with info_right:
         with st.container(border=True):
-            st.markdown(f"#### {text['about_method_title']}")
+            st.markdown(f"### {text['about_method_title']}")
             st.write(text["about_method_text"])
             st.caption(text["app_version"].format(version=APP_VERSION))
 
-    st.markdown(f"#### {text['about_faq']}")
+    st.markdown(f"### {text['about_faq']}")
     faq_items = (
         (text["faq_storage_q"], text["faq_storage_a"]),
         (text["faq_method_q"], text["faq_method_a"]),
@@ -466,7 +466,7 @@ def main() -> None:
             st.caption(text["browser_saving_pending"])
 
     with history_tab:
-        render_browser_history(language, theme=theme)
+        render_browser_history(language, record=record_to_save, theme=theme)
 
     with about_tab:
         about_section(language)

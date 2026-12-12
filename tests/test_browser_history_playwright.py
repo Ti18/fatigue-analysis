@@ -61,7 +61,7 @@ def loopback_page(browser_component):
         except Exception as error:
             server.shutdown()
             pytest.skip(f"Chromium cannot launch in this environment: {error}")
-        context = browser.new_context(timezone_id="Europe/Berlin")
+        context = browser.new_context()
         page = context.new_page()
         try:
             try:
@@ -138,6 +138,9 @@ def _read_db(page):
 
 def test_indexeddb_opt_in_idempotency_timezone_delete_and_atomic_clear(loopback_page):
     page, context, component = loopback_page
+    cdp = context.new_cdp_session(page)
+    cdp.send("Emulation.setTimezoneOverride", {"timezoneId": "Europe/Berlin"})
+    assert page.evaluate("() => Intl.DateTimeFormat().resolvedOptions().timeZone") == "Europe/Berlin"
     record = _record()
     labels = component.build_browser_labels("ru")
     data = {"mode": "overview", "labels": labels, "locale": "ru-RU", "record": record, "theme": "light"}
@@ -167,11 +170,12 @@ def test_indexeddb_opt_in_idempotency_timezone_delete_and_atomic_clear(loopback_
     assert updated_db["summaries"][0]["entry_count"] == 1
 
     # Change timezone on the same origin; the row must still decrement its original summary day.
-    cdp = context.new_cdp_session(page)
     cdp.send("Emulation.setTimezoneOverride", {"timezoneId": "America/Los_Angeles"})
+    assert page.evaluate("() => Intl.DateTimeFormat().resolvedOptions().timeZone") == "America/Los_Angeles"
     page.evaluate("window.__faDispose && window.__faDispose()")
     history_data = {"mode": "history", "labels": labels, "locale": "ru-RU", "theme": "light"}
     _mount(page, component, history_data)
+    page.locator(".fa-record summary").first.click()
     page.wait_for_selector("button[data-action='delete']")
     page.evaluate("window.confirm = () => true")
     page.locator("button[data-action='delete']").click()
@@ -184,6 +188,7 @@ def test_indexeddb_opt_in_idempotency_timezone_delete_and_atomic_clear(loopback_
     # should be partially cleared and consent must remain set.
     page.evaluate("window.__faDispose && window.__faDispose()")
     cdp.send("Emulation.setTimezoneOverride", {"timezoneId": "Europe/Berlin"})
+    assert page.evaluate("() => Intl.DateTimeFormat().resolvedOptions().timeZone") == "Europe/Berlin"
     data["record"] = record
     _mount(page, component, data)
     page.wait_for_selector("button[data-action='disable-saving']")

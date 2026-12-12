@@ -45,7 +45,7 @@ def test_main_uses_browser_history_and_not_sqlite_history():
     source = APP.read_text(encoding="utf-8")
     main = source.split("def main() -> None:", 1)[1]
     assert "render_browser_overview(language" in main
-    assert "render_browser_history(language, theme=theme)" in main
+    assert "render_browser_history(language, record=record_to_save, theme=theme)" in main
     assert "render_history_unavailable(" not in main
     assert "get_submissions_since(" not in main
     assert "save_submission(" not in main
@@ -68,7 +68,9 @@ def test_overview_exposes_the_recommendation_library_and_real_data_charts():
     source = COMPONENT.read_text(encoding="utf-8")
     assert "function recommendationLibraryHtml()" in source
     assert "recommendationTexts" in source
-    assert "function barSvg(labels, values, maxValue=2)" in source
+    assert "function barChart(labels, values, maxValue=2)" in source
+    assert 'class="fa-bar-row"' in source
+    assert "overflow-wrap:anywhere" in source
     assert "factorSeries" in source
     assert "sortedSummaries.length>=2" in source
 
