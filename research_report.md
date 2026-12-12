@@ -123,7 +123,7 @@ The app's 0–4 fatigue score and factor scores are intended for transparent fee
 
 The application now contains a bilingual library of 19 practical recommendation entries. Each result still displays exactly three distinct recommendations, selected according to the existing five core answers and the two highest non-zero routine-factor scores. This is a user-experience improvement only: the scoring formula, fatigue categories, research question, and four routine-factor mappings remain unchanged. The recommendation library is educational content, not a validated intervention protocol, and the project does not claim that following any suggestion improves health outcomes.
 
-The optional personal next-step chooser can select any entry from the recommendation library. Its selected item and "tried" marker are kept in the current session only and are not written to the research or local-history database.
+The optional personal next-step chooser can select any entry from the recommendation library. After the user confirms a choice, the `next_step_id` is attached to the corresponding browser-history entry when browser history is enabled and consent has been given. Updating that field does not create another check-in or change daily aggregate counts. If history is disabled, the confirmed choice remains in the current session only. The separate "tried" marker remains in the current session only and is not written to IndexedDB or to research data. The personal browser history is not a research dataset.
 
 
 ## Product interface update — version 0.3.1
@@ -138,3 +138,10 @@ This interface update does not change the five questionnaire variables, scoring 
 The application history is stored in IndexedDB for the current visitor's browser profile and site origin after explicit in-app consent. It no longer requires `PUBLIC_MODE=false`, `LOCAL_STORAGE_ENABLED=true`, or a separate launcher. Detailed records are retained for up to 7 days and daily aggregates for up to 30 days; cleanup occurs when the application and browser component run. The records do not synchronize across browsers/devices and may be visible to anyone with access to the same browser profile. Clearing browser/site data may remove the history. Previously saved records are rendered in the browser; historical answers are not returned to the Streamlit Python process merely to display the history screen. The current submitted response is still processed by the Python scoring logic for the live result.
 
 This remains an individual convenience feature, not an approved research collection system. Real participant data collection remains disabled pending school/supervisor approval and required consent/assent.
+
+
+## Data flow clarification — version 0.4.0
+
+The current questionnaire answers are sent to the Streamlit Python process for scoring and result generation. If the visitor has explicitly enabled browser history, a copy of the current result is sent to the browser component and stored in IndexedDB in the current browser profile and site origin. Previously stored history is read and rendered in the browser component and is not sent to Python just to display Overview or History. This local convenience history is not an account, shared database, cross-device synchronization, or approved research collection system.
+
+The confirmed `next_step_id` may be stored alongside the matching local history record when opt-in history is enabled. The `tried` marker remains session-only. The five core variables, current scoring formula, category boundaries, factor mappings, and research question are unchanged in version 0.4.0. No real student data collection is enabled by this release.

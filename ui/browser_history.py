@@ -28,9 +28,9 @@ COMPONENT_CSS = r"""
 :host { display:block; width:100%; color:var(--st-text-color,#263b37); font-family:var(--st-font,Inter,Arial,sans-serif); }
 .fa-browser-shell { width:100%; }
 .fa-loading,.fa-error,.fa-empty { padding:24px; border:1px solid #dce9e3; border-radius:18px; background:#fff; color:#52645d; }
-.fa-error { border-color:#e8c5bd; background:#fff8f6; color:#8b3e31; }
+.fa-error { border-color:#e8c5bd; background:#fff8f6; color:#8b3e31; line-height:1.5; }
 .fa-hero { display:grid; grid-template-columns:1.2fr .8fr; gap:20px; align-items:center; background:#f1f7f3; border:1px solid #dfebe4; border-radius:22px; padding:24px; margin:4px 0 22px; }
-.fa-eyebrow { color:#347c70; text-transform:uppercase; letter-spacing:.12em; font-size:11px; font-weight:750; margin-bottom:8px; }
+.fa-eyebrow { color:var(--fa-accent,#167c80); text-transform:uppercase; letter-spacing:.12em; font-size:11px; font-weight:750; margin-bottom:8px; }
 .fa-title { color:#203b34; font-size:clamp(23px,3vw,34px); font-weight:750; letter-spacing:-.03em; margin:0 0 8px; line-height:1.12; }
 .fa-copy { color:#5f7069; font-size:14px; line-height:1.6; margin:0; max-width:650px; }
 .fa-visit { margin-top:15px; font-size:12px; color:#536b62; display:flex; gap:8px; align-items:center; }
@@ -43,7 +43,7 @@ COMPONENT_CSS = r"""
 .fa-card { background:#fff; border:1px solid #e1eae5; border-radius:17px; padding:15px 16px; min-width:0; box-shadow:0 3px 14px rgba(34,77,59,.035); }
 .fa-metric-label { font-size:11px; letter-spacing:.02em; color:#6b7b74; font-weight:650; }
 .fa-metric-value { font-size:clamp(20px,2.2vw,27px); color:#244e40; font-weight:760; margin:8px 0 3px; overflow-wrap:anywhere; }
-.fa-metric-note { font-size:11px; color:#7b8982; }
+.fa-metric-note { font-size:11px; color:var(--fa-muted,#52685f); line-height:1.45; }
 .fa-factor-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
 .fa-factor { display:flex; flex-direction:column; gap:7px; }
 .fa-factor-image { width:48px; height:48px; border-radius:13px; overflow:hidden; background:#edf5f0; display:grid; place-items:center; }
@@ -63,7 +63,7 @@ COMPONENT_CSS = r"""
 .fa-legend-row strong { margin-left:auto; color:#3e554a; }
 .fa-dot { width:8px; height:8px; flex:none; border-radius:50%; }
 .fa-chart-svg { width:100%; height:auto; min-height:135px; overflow:visible; }
-.fa-chart-empty { min-height:115px; display:grid; place-items:center; color:#8a9891; font-size:12px; text-align:center; }
+.fa-chart-empty { min-height:115px; display:grid; place-items:center; color:var(--fa-muted,#52685f); font-size:12px; text-align:center; padding:12px; line-height:1.5; }
 .fa-recent-list { display:flex; flex-direction:column; gap:8px; }
 .fa-recent-row { display:grid; grid-template-columns:1fr auto auto; gap:12px; align-items:center; padding:11px 12px; background:#f8faf8; border-radius:12px; color:#52645b; font-size:12px; }
 .fa-badge { border-radius:999px; padding:5px 9px; font-size:10px; font-weight:700; background:#e4f0e9; color:#306c55; white-space:nowrap; }
@@ -85,7 +85,7 @@ COMPONENT_CSS = r"""
 .fa-empty { text-align:center; padding:30px 18px; }
 .fa-empty-icon { font-size:35px; margin-bottom:6px; }
 .fa-empty-title { font-size:16px; font-weight:720; color:#345548; margin-bottom:6px; }
-.fa-empty-copy { font-size:12px; line-height:1.5; color:#78877f; }
+.fa-empty-copy { font-size:12px; line-height:1.5; color:var(--fa-muted,#52685f); }
 @media (max-width:760px) {
  .fa-hero { grid-template-columns:1fr; padding:18px; }
  .fa-hero-art { min-height:116px; max-height:150px; }
@@ -98,13 +98,19 @@ COMPONENT_CSS = r"""
  .fa-recent-row .fa-recent-date { grid-column:1/-1; }
 }
 .fa-browser-shell {
- --fa-bg:#f1f7f3; --fa-card:#ffffff; --fa-ink:#243b34; --fa-muted:#687970;
- --fa-border:#e1eae5; --fa-soft:#f7faf8; --fa-accent:#167c80; --fa-accent-soft:#e2f1e9;
+ --fa-bg:#F4F7F2; --fa-card:#FFFFFF; --fa-ink:#20352F; --fa-muted:#52685F;
+ --fa-border:#D7E3DB; --fa-soft:#DDEEE8; --fa-accent:#167C80; --fa-accent-soft:#DDEEE8;
+ --fa-chart-1:#167C80; --fa-chart-2:#4C8F86; --fa-chart-3:#A57C34; --fa-chart-4:#5C7A4F;
+ --fa-danger-ink:#8A3F33; --fa-warning-bg:#F7EEDB; --fa-warning-ink:#72551F;
+ --fa-control-border:#6B7F75;
  color:var(--fa-ink);
 }
 .fa-browser-shell[data-theme="dark"] {
- --fa-bg:#1a2a25; --fa-card:#20362f; --fa-ink:#edf5f0; --fa-muted:#b8c9c0;
- --fa-border:#3b584e; --fa-soft:#263f36; --fa-accent:#70c5b7; --fa-accent-soft:#29483f;
+ --fa-bg:#14221F; --fa-card:#1D302B; --fa-ink:#EDF5F0; --fa-muted:#C0D0C8;
+ --fa-border:#39564D; --fa-soft:#29483F; --fa-accent:#70C5B7; --fa-accent-soft:#29483F;
+ --fa-chart-1:#70C5B7; --fa-chart-2:#9ED4C9; --fa-chart-3:#E2C58A; --fa-chart-4:#A9C39A;
+ --fa-danger-ink:#F2B3A7; --fa-warning-bg:#423A28; --fa-warning-ink:#F0D9A8;
+ --fa-control-border:#66857A;
 }
 .fa-browser-shell .fa-loading,.fa-browser-shell .fa-error,.fa-browser-shell .fa-empty,
 .fa-browser-shell .fa-card,.fa-browser-shell .fa-chart-card,.fa-browser-shell .fa-record,
@@ -121,7 +127,7 @@ COMPONENT_CSS = r"""
 .fa-browser-shell .fa-recent-row,.fa-browser-shell .fa-answer { background:var(--fa-soft); color:var(--fa-ink); }
 .fa-browser-shell .fa-donut:after { background:var(--fa-card); }
 .fa-browser-shell .fa-status-pill { background:var(--fa-accent-soft); color:var(--fa-ink); }
-.fa-browser-shell .fa-toolbar .fa-select,.fa-browser-shell .fa-toolbar .fa-button { background:var(--fa-card); color:var(--fa-ink); border-color:var(--fa-border); }
+.fa-browser-shell .fa-toolbar .fa-select,.fa-browser-shell .fa-toolbar .fa-button { background:var(--fa-card); color:var(--fa-ink); border-color:var(--fa-control-border); }
 .fa-browser-shell .fa-record,.fa-browser-shell .fa-chart-card,.fa-browser-shell .fa-card,
 .fa-browser-shell .fa-next-step-card,.fa-browser-shell .fa-library { box-shadow:0 3px 14px rgba(34,77,59,.035); }
 .fa-browser-shell .fa-chart-card,.fa-browser-shell .fa-card,.fa-browser-shell .fa-next-step-card,
@@ -145,10 +151,37 @@ COMPONENT_CSS = r"""
 .fa-chart-legend-item { display:inline-flex; align-items:center; gap:6px; color:var(--fa-muted); font-size:10px; }
 .fa-chart-legend-dot { width:8px; height:8px; border-radius:50%; display:inline-block; }
 .fa-bar-chart { width:100%; height:auto; display:block; }
+.fa-bar-figure { margin:0; }
+.fa-bar-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.fa-bar-row { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(56px,1fr) 3.2rem; gap:.55rem; align-items:center; min-width:0; }
+.fa-bar-label { font-size:12px; line-height:1.4; color:var(--fa-ink); overflow-wrap:anywhere; min-width:0; }
+.fa-bar-track { display:block; height:10px; min-width:40px; background:var(--fa-soft); border-radius:999px; overflow:hidden; }
+.fa-bar-fill { display:block; height:100%; border-radius:999px; }
+.fa-bar-value { font-size:12px; font-weight:700; color:var(--fa-ink); text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+@media (max-width:520px) {
+ .fa-bar-row { grid-template-columns:minmax(0,1fr) 3.2rem; row-gap:5px; }
+ .fa-bar-label { grid-column:1; grid-row:1; }
+ .fa-bar-value { grid-column:2; grid-row:1; }
+ .fa-bar-track { grid-column:1/-1; grid-row:2; }
+}
 .fa-warning { background:#fff9ed; border-color:#efe1c3; }
 .fa-browser-shell[data-theme="dark"] .fa-warning { background:#423a28; border-color:#6b5b39; color:#f0d9a8; }
+.fa-browser-shell[data-theme="dark"] .fa-error { background:#482d2b; border-color:#8b5148; color:#ffd7cf; }
+.fa-browser-shell .fa-button:focus-visible,.fa-browser-shell .fa-select:focus-visible,.fa-browser-shell .fa-record summary:focus-visible { outline:3px solid var(--fa-accent); outline-offset:3px; }
+.fa-browser-shell .fa-library-step { color:var(--fa-ink); background:var(--fa-soft); border-radius:10px; padding:9px 11px; line-height:1.5; }
+.fa-browser-shell .fa-library-item p { color:var(--fa-muted); line-height:1.55; }
 .fa-browser-shell[data-theme="dark"] .fa-badge { background:#29483f; color:#c8eee0; }
 .fa-browser-shell[data-theme="dark"] .fa-chart-svg text { fill:#c1d0c8 !important; }
+.fa-browser-shell .fa-warning { background:var(--fa-warning-bg); border-color:var(--fa-border); color:var(--fa-warning-ink); }
+.fa-browser-shell .fa-badge { background:var(--fa-accent-soft); color:var(--fa-ink); }
+.fa-browser-shell .fa-status-pill { border:1px solid var(--fa-border); }
+.fa-browser-shell .fa-button { background:var(--fa-card); border-color:var(--fa-control-border); color:var(--fa-ink); }
+.fa-browser-shell .fa-button-danger { color:var(--fa-danger-ink); border-color:var(--fa-danger-ink); }
+.fa-browser-shell .fa-button-danger:hover { background:var(--fa-warning-bg); border-color:var(--fa-danger-ink); color:var(--fa-danger-ink); }
+.fa-browser-shell .fa-error { background:var(--fa-card); border-color:#B86A5B; color:var(--fa-danger-ink); }
+.fa-browser-shell[data-theme="dark"] .fa-error { background:#482D2B; border-color:#8B5148; }
+.fa-browser-shell .fa-button:focus-visible,.fa-browser-shell .fa-select:focus-visible,
+.fa-browser-shell .fa-record summary:focus-visible { outline:3px solid var(--fa-accent); outline-offset:3px; }
 @keyframes faFadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
 @media (min-width:1500px) { .fa-hero { padding:30px; gap:26px; } .fa-hero-art { max-height:260px; } .fa-card,.fa-chart-card { padding:18px 20px; } }
 @media (max-width:980px) { .fa-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .fa-factor-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
@@ -177,6 +210,46 @@ export default function(component) {
   let disposed = false;
   let refreshTimer = null;
 
+  // F-02: Python supplies only the validated interface language. Keep the root
+  // language attribute correct on first load, reruns and language changes.
+  const pageLanguage = data.lang === 'ru' ? 'ru' : 'en';
+  if (document.documentElement.lang !== pageLanguage) document.documentElement.lang = pageLanguage;
+
+  // F-03: Streamlit keeps the collapsed sidebar in the DOM (translated off
+  // screen). Mark its genuinely hidden content inert so sequential keyboard
+  // focus cannot enter invisible controls. Restore it as soon as the sidebar
+  // opens. The guard is installed once per page and observes Streamlit's state.
+  function installSidebarInertGuard() {
+    if (window.__faSidebarInertGuard) { window.__faSidebarInertGuard.sync(); return; }
+    const sync = () => {
+      const sidebar = document.querySelector('section[data-testid="stSidebar"]');
+      if (!sidebar) return;
+      const content = sidebar.querySelector('[data-testid="stSidebarContent"]') || sidebar;
+      const collapsed = sidebar.getAttribute('data-collapsed') === 'true';
+      if (collapsed) {
+        if (!content.hasAttribute('inert')) content.setAttribute('inert', '');
+      } else if (content.hasAttribute('inert')) {
+        content.removeAttribute('inert');
+      }
+    };
+    let scheduled = false;
+    const schedule = () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => { scheduled = false; sync(); });
+    };
+    const start = () => {
+      sync();
+      const observer = new MutationObserver(schedule);
+      observer.observe(document.body, {subtree:true, childList:true, attributes:true, attributeFilter:['data-collapsed']});
+      window.addEventListener('resize', schedule);
+      window.__faSidebarInertGuard = {sync, observer};
+    };
+    if (document.body) start();
+    else document.addEventListener('DOMContentLoaded', start, {once:true});
+  }
+  installSidebarInertGuard();
+
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const n = (value, fallback=0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
   const fmtDate = (iso) => {
@@ -187,7 +260,7 @@ export default function(component) {
   };
   const localDate = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
   const request = (req) => new Promise((resolve,reject) => { req.onsuccess=()=>resolve(req.result); req.onerror=()=>reject(req.error || new Error('IndexedDB request failed')); });
-  const transactionDone = (tx) => new Promise((resolve,reject) => { tx.oncomplete=resolve; tx.onerror=()=>reject(tx.error); tx.onabort=()=>reject(tx.error || new Error('IndexedDB transaction aborted')); });
+  const transactionDone = (tx) => new Promise((resolve,reject) => { tx.oncomplete=resolve; tx.onerror=()=>reject(tx.error || new Error('IndexedDB transaction failed')); tx.onabort=()=>reject(tx.error || new Error('IndexedDB transaction aborted')); });
 
   function openDatabase() {
     return new Promise((resolve,reject) => {
@@ -249,7 +322,7 @@ export default function(component) {
   }
   function summaryWithDelta(current, record, delta) {
     current = current || {
-      date: localDate(new Date(record.created_at)), entry_count:0, fatigue_score_sum:0,
+      date: record.summary_date || localDate(new Date(record.created_at)), entry_count:0, fatigue_score_sum:0,
       factor_score_sums:{sleep:0,workload:0,screen_time:0,breaks:0},
       fatigue_level_counts:{lower:0,moderate:0,frequent:0}
     };
@@ -262,8 +335,16 @@ export default function(component) {
   }
   async function saveRecord(record) {
     if (!record || !record.id || !record.responses || !record.analysis) return false;
-    const date=localDate(new Date(record.created_at));
+    if (!(await getConsent())) return false;
+    const createdAt = new Date(record.created_at);
+    if (!Number.isFinite(createdAt.getTime())) throw new Error('The check-in date is invalid.');
+    // Store the browser-local calendar key once. Recomputing it after a timezone
+    // change could make a later delete modify the wrong daily summary.
+    const summaryDate = record.summary_date || localDate(createdAt);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(summaryDate)) throw new Error('The daily summary date is invalid.');
+    const savedRecord = {...record, summary_date:summaryDate};
     const tx=db.transaction(['entries','summaries'],'readwrite');
+    const done=transactionDone(tx);
     const entries=tx.objectStore('entries');
     const summaries=tx.objectStore('summaries');
     let saved=false;
@@ -271,27 +352,29 @@ export default function(component) {
     lookup.onsuccess=()=>{
       const existing=lookup.result;
       if (existing) {
+        // The record is already persisted, even when no field needs updating.
+        saved=true;
         // A confirmed next-step choice updates the existing check-in only.
         // The daily aggregates must not be incremented a second time.
         if (record.next_step_id && existing.next_step_id !== record.next_step_id) {
           entries.put({...existing, next_step_id:record.next_step_id});
-          saved=true;
         }
         return;
       }
-      entries.put(record);
-      const summaryLookup=summaries.get(date);
+      entries.put(savedRecord);
+      const summaryLookup=summaries.get(summaryDate);
       summaryLookup.onsuccess=()=>{
-        summaries.put(summaryWithDelta(summaryLookup.result,record,1));
+        summaries.put(summaryWithDelta(summaryLookup.result,savedRecord,1));
         saved=true;
       };
     };
-    await transactionDone(tx);
+    await done;
     if (saved) window.dispatchEvent(new CustomEvent('fa-browser-history-updated'));
     return saved;
   }
   async function deleteRecord(id) {
     const tx=db.transaction(['entries','summaries'],'readwrite');
+    const done=transactionDone(tx);
     const entries=tx.objectStore('entries');
     const summaries=tx.objectStore('summaries');
     let deletedRecord=null;
@@ -301,7 +384,9 @@ export default function(component) {
       if (!record) return;
       deletedRecord=record;
       entries.delete(id);
-      const date=localDate(new Date(record.created_at));
+      // Legacy 0.3.5 rows do not have summary_date. Keep their old fallback;
+      // new rows always use the calendar key persisted at creation time.
+      const date=record.summary_date || localDate(new Date(record.created_at));
       const summaryLookup=summaries.get(date);
       summaryLookup.onsuccess=()=>{
         if (!summaryLookup.result) return;
@@ -310,16 +395,20 @@ export default function(component) {
         else summaries.put(updated);
       };
     };
-    await transactionDone(tx);
+    await done;
     if (deletedRecord) window.dispatchEvent(new CustomEvent('fa-browser-history-updated'));
   }
   async function clearAll() {
-    for (const name of ['entries','summaries']) {
-      const tx = db.transaction(name, 'readwrite');
-      tx.objectStore(name).clear();
-      await transactionDone(tx);
-    }
-    await deleteOne('meta', 'lastVisitAt');
+    // A single transaction guarantees entries, summaries and last-visit
+    // metadata are cleared together or none of them are committed.
+    const tx = db.transaction(['entries','summaries','meta'], 'readwrite');
+    const done = transactionDone(tx);
+    tx.objectStore('entries').clear();
+    tx.objectStore('summaries').clear();
+    tx.objectStore('meta').delete('lastVisitAt');
+    // historyConsent is intentionally preserved: clearing records is not
+    // the same action as opting out of future local history.
+    await done;
     window.dispatchEvent(new CustomEvent('fa-browser-history-updated'));
   }
   async function previousVisit(consent) {
@@ -345,27 +434,27 @@ export default function(component) {
     const w=540,h=160,left=32,right=12,top=10,bottom=28,plotW=w-left-right,plotH=h-top-bottom;
     const x=i=>left+(items.length===1?plotW/2:i/(items.length-1)*plotW);
     const y=v=>top+plotH-(Math.max(0,Math.min(maxValue,n(v)))/maxValue)*plotH;
-    const colors=['#167C80','#8CBDB6','#C5A978','#6B8C63'];
-    const grid=Array.from({length:maxValue+1},(_,v)=>v).map(v=>`<line x1="${left}" y1="${y(v)}" x2="${w-right}" y2="${y(v)}" stroke="var(--fa-border,#e9efeb)" stroke-width="1"/><text x="${left-9}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="var(--fa-muted,#8a9891)">${v}</text>`).join('');
+    const colors=['var(--fa-chart-1)','var(--fa-chart-2)','var(--fa-chart-3)','var(--fa-chart-4)'];
+    const grid=Array.from({length:maxValue+1},(_,v)=>v).map(v=>`<line x1="${left}" y1="${y(v)}" x2="${w-right}" y2="${y(v)}" stroke="var(--fa-border,#e9efeb)" stroke-width="1"/><text x="${left-9}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--fa-muted,#8a9891)">${v}</text>`).join('');
     const paths=series.map((s,si)=>{
       const points=items.map((item,i)=>`${x(i)},${y(s.get(item))}`).join(' ');
-      const dots=items.map((item,i)=>`<circle cx="${x(i)}" cy="${y(s.get(item))}" r="3.5" fill="${colors[si]}"/>`).join('');
-      return `<polyline points="${points}" fill="none" stroke="${colors[si]}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
+      const dots=items.map((item,i)=>`<circle cx="${x(i)}" cy="${y(s.get(item))}" r="3.5" style="fill:${colors[si]}"/>`).join('');
+      return `<polyline points="${points}" fill="none" style="stroke:${colors[si]}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
     }).join('');
-    const ticks=items.map((item,i)=>i===0||i===items.length-1||i%Math.ceil(items.length/5)===0?`<text x="${x(i)}" y="${h-7}" text-anchor="middle" font-size="10" fill="var(--fa-muted,#819088)">${esc(item.date.slice(5))}</text>`:'').join('');
+    const ticks=items.map((item,i)=>i===0||i===items.length-1||i%Math.ceil(items.length/5)===0?`<text x="${x(i)}" y="${h-7}" text-anchor="middle" font-size="11" fill="var(--fa-muted,#819088)">${esc(item.date.slice(5))}</text>`:'').join('');
     const legend=series.length>1?`<div class="fa-chart-legend">${series.map((item,i)=>`<span class="fa-chart-legend-item"><i class="fa-chart-legend-dot" style="background:${colors[i%colors.length]}"></i>${esc(item.label||'')}</span>`).join('')}</div>`:'';
     return `<svg class="fa-chart-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(data.labels.trendChart)}">${grid}${paths}${ticks}</svg>${legend}`;
   }
-  function barSvg(labels, values, maxValue=2) {
+  function barChart(labels, values, maxValue=2) {
     if (!values || !values.length) return `<div class="fa-chart-empty">${esc(data.labels.noData)}</div>`;
-    const w=540,rowH=31,top=7,bottom=8,left=160,right=46,h=top+values.length*rowH+bottom,barW=w-left-right;
-    const colors=['#167C80','#8CBDB6','#C5A978','#6B8C63'];
+    // Responsive HTML rows instead of a fixed-width SVG. The factor name and
+    // the numeric value are real text; the bar itself is decorative.
     const rows=values.map((value,i)=>{
-      const width=Math.max(0,Math.min(maxValue,n(value)))/maxValue*barW;
-      const y=top+i*rowH;
-      return `<text x="${left-10}" y="${y+17}" text-anchor="end" font-size="11" fill="var(--fa-ink,#39584c)">${esc(labels[i])}</text><rect x="${left}" y="${y+5}" width="${barW}" height="12" rx="6" fill="var(--fa-soft,#edf4ef)"/><rect x="${left}" y="${y+5}" width="${width}" height="12" rx="6" fill="${colors[i%colors.length]}"/><text x="${w-4}" y="${y+17}" text-anchor="end" font-size="11" font-weight="700" fill="var(--fa-ink,#39584c)">${n(value).toFixed(1)}/2</text>`;
+      const v=Math.max(0,Math.min(maxValue,n(value)));
+      const pct=maxValue?Math.max(0,Math.min(100,v/maxValue*100)):0;
+      return `<li class="fa-bar-row"><span class="fa-bar-label">${esc(labels[i])}</span><span class="fa-bar-track" aria-hidden="true"><span class="fa-bar-fill" style="width:${pct.toFixed(2)}%;background:var(--fa-chart-${(i%4)+1})"></span></span><span class="fa-bar-value">${v.toFixed(1)}/2</span></li>`;
     }).join('');
-    return `<svg class="fa-bar-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(data.labels.factorComparison)}">${rows}</svg>`;
+    return `<figure class="fa-bar-figure" role="group" aria-label="${esc(data.labels.factorComparison)}"><ul class="fa-bar-list">${rows}</ul></figure>`;
   }
   function metric(label,value,note='') {
     return `<div class="fa-card"><div class="fa-metric-label">${esc(label)}</div><div class="fa-metric-value">${esc(value)}</div><div class="fa-metric-note">${esc(note)}</div></div>`;
@@ -383,12 +472,12 @@ export default function(component) {
   function latestSummary(summaries) { return [...summaries].sort((a,b)=>a.date.localeCompare(b.date)).at(-1); }
   function recommendationLibraryHtml() {
     const ids=Object.keys(data.labels.recommendationTitles||{});
-    const items=ids.map(id=>`<details class="fa-library-item"><summary>${esc(data.labels.recommendationTitles[id])}</summary><p>${esc(data.labels.recommendationTexts?.[id]||'')}</p></details>`).join('');
+    const items=ids.map(id=>`<details class="fa-library-item"><summary>${esc(data.labels.recommendationTitles[id])}</summary><div class="fa-library-step"><strong>${esc(data.labels.recommendationStepLabel)}</strong><p>${esc(data.labels.recommendationFirstSteps?.[id]||'')}</p></div><p>${esc(data.labels.recommendationTexts?.[id]||'')}</p></details>`).join('');
     return `<details class="fa-library"><summary>${esc(data.labels.recommendationLibraryHeading)} · ${ids.length}</summary><div class="fa-library-grid">${items}</div></details>`;
   }
   function nextStepHtml(id) {
     if (!id || !data.labels.recommendationTitles?.[id]) return '';
-    return `<section class="fa-next-step-card"><div class="fa-mini-kicker">${esc(data.labels.nextStepHeading)}</div><h4>${esc(data.labels.recommendationTitles[id])}</h4><p>${esc(data.labels.recommendationTexts?.[id]||'')}</p></section>`;
+    return `<section class="fa-next-step-card"><div class="fa-mini-kicker">${esc(data.labels.nextStepHeading)}</div><h4>${esc(data.labels.recommendationTitles[id])}</h4><div class="fa-library-step"><strong>${esc(data.labels.recommendationStepLabel)}</strong><p>${esc(data.labels.recommendationFirstSteps?.[id]||'')}</p></div><p>${esc(data.labels.recommendationTexts?.[id]||'')}</p></section>`;
   }
   async function renderOverview() {
     const [entries,summaries,consent] = await Promise.all([getAll('entries'),getAll('summaries'),getConsent()]);
@@ -424,8 +513,8 @@ export default function(component) {
     contentEl.innerHTML=hero+consentPanel(consent)+
       `<h3 class="fa-section-title">${esc(data.labels.overviewMetrics)}</h3><div class="fa-metrics">${metric(data.labels.metricFatigue,score==='—'?'—':`${score}/4`,levelText)}${metric(data.labels.metricEntries,total,data.labels.retention30)}${metric(data.labels.metricAverage,avg,data.labels.weightedAverage)}${metric(data.labels.metricLast,date?fmtDate(date):'—',data.labels.lastCheckin)}</div>`+
       `<h3 class="fa-section-title">${esc(data.labels.factorHeading)}</h3><p class="fa-copy">${esc(data.labels.factorHint)}</p><div class="fa-factor-grid">${factorTiles}</div>`+
-      `<div class="fa-chart-grid"><div class="fa-chart-card"><h4 class="fa-chart-title">${esc(data.labels.fatigueRing)}</h4>${currentRecord?donut([n(score),Math.max(0,4-n(score))],[data.labels.fatigueScore,data.labels.remaining],`${score}/4`,['#167C80','#DDEBE5']):`<div class="fa-chart-empty">${esc(data.labels.noData)}</div>`}</div><div class="fa-chart-card"><h4 class="fa-chart-title">${esc(data.labels.distributionRing)}</h4>${donut(levelCounts,[data.labels.levels.lower,data.labels.levels.moderate,data.labels.levels.frequent],total,['#8CBDB6','#E2C58A','#167C80'])}</div></div>`+
-      `<div class="fa-chart-grid"><div class="fa-chart-card"><h4 class="fa-chart-title">${esc(data.labels.trendHeading)}</h4>${lineSvg(sortedSummaries,[{label:data.labels.fatigueScore,get:item=>item.entry_count?n(item.fatigue_score_sum)/n(item.entry_count):0}],4)}</div><div class="fa-chart-card"><h4 class="fa-chart-title">${esc(data.labels.factorComparison)}</h4>${total?barSvg(factorLabels,factorMeans,2):`<div class="fa-chart-empty">${esc(data.labels.noData)}</div>`}</div></div>`+
+      `<div class="fa-chart-grid"><div class="fa-chart-card"><h4 class="fa-chart-title">${esc(data.labels.fatigueRing)}</h4>${currentRecord?donut([n(score),Math.max(0,4-n(score))],[data.labels.fatigueScore,data.labels.remaining],`${score}/4`,['var(--fa-chart-1)','var(--fa-soft)']):`<div class="fa-chart-empty">${esc(data.labels.noData)}</div>`}</div><div class="fa-chart-card"><h4 class="fa-chart-title">${esc(data.labels.distributionRing)}</h4>${donut(levelCounts,[data.labels.levels.lower,data.labels.levels.moderate,data.labels.levels.frequent],total,['var(--fa-chart-2)','var(--fa-chart-3)','var(--fa-chart-1)'])}</div></div>`+
+      `<div class="fa-chart-grid"><div class="fa-chart-card"><h4 class="fa-chart-title">${esc(data.labels.trendHeading)}</h4>${lineSvg(sortedSummaries,[{label:data.labels.fatigueScore,get:item=>item.entry_count?n(item.fatigue_score_sum)/n(item.entry_count):0}],4)}<p class="fa-note">${esc(data.labels.chartSampleNote.replace('{entries}',String(total)).replace('{days}',String(sortedSummaries.length)))}</p></div><div class="fa-chart-card"><h4 class="fa-chart-title">${esc(data.labels.factorComparison)}</h4>${total?barChart(factorLabels,factorMeans,2):`<div class="fa-chart-empty">${esc(data.labels.noData)}</div>`}<p class="fa-note">${esc(data.labels.chartSampleNote.replace('{entries}',String(total)).replace('{days}',String(sortedSummaries.length)))}</p></div></div>`+
       `<div class="fa-chart-card"><h4 class="fa-chart-title">${esc(data.labels.factorTrend)}</h4>${factorTrend}<p class="fa-note">${esc(data.labels.factorHintHistory)}</p></div>`+
       nextStepHtml(chosenStep)+recommendationLibraryHtml()+
       `<h3 class="fa-section-title">${esc(data.labels.recentHeading)}</h3><div class="fa-recent-list">${recent || `<div class="fa-empty"><div class="fa-empty-icon">🌱</div><div class="fa-empty-title">${esc(data.labels.noRecordsTitle)}</div><p class="fa-empty-copy">${esc(data.labels.noRecordsBody)}</p></div>`}</div><p class="fa-note">${esc(data.labels.browserPrivacyNote)}</p>`;
@@ -456,18 +545,18 @@ export default function(component) {
       const answerHtml=answerItems.map(([key,label])=>`<div class="fa-answer"><div class="fa-answer-label">${esc(label)}</div><div class="fa-answer-value">${esc(getLabelsForAnswer(key,answers[key]))}</div></div>`).join('');
       const factorHtml=factorKeys.map((key,i)=>`<div class="fa-answer"><div class="fa-answer-label">${esc(data.labels.factorMap[key])}</div><div class="fa-answer-value">${esc(scores[key]??'—')} / 2</div></div>`).join('');
       const stepId=row.next_step_id;
-      const nextStep=stepId&&data.labels.recommendationTitles?.[stepId]?`<div class="fa-next-step-card"><div class="fa-mini-kicker">${esc(data.labels.nextStepHeading)}</div><h4>${esc(data.labels.recommendationTitles[stepId])}</h4><p>${esc(data.labels.recommendationTexts?.[stepId]||'')}</p></div>`:'';
+      const nextStep=stepId&&data.labels.recommendationTitles?.[stepId]?`<div class="fa-next-step-card"><div class="fa-mini-kicker">${esc(data.labels.nextStepHeading)}</div><h4>${esc(data.labels.recommendationTitles[stepId])}</h4><div class="fa-library-step"><strong>${esc(data.labels.recommendationStepLabel)}</strong><p>${esc(data.labels.recommendationFirstSteps?.[stepId]||'')}</p></div><p>${esc(data.labels.recommendationTexts?.[stepId]||'')}</p></div>`:'';
       return `<details class="fa-record"><summary><span>${esc(fmtDate(row.created_at))}</span><b>${esc(row.analysis?.fatigue_score)}/4</b><span class="fa-badge">${esc(data.labels.levels[row.analysis?.fatigue_level]||'—')}</span></summary><div class="fa-record-detail">${answerHtml}${factorHtml}</div>${nextStep}<div class="fa-record-actions"><button class="fa-button fa-button-danger" data-action="delete" data-id="${esc(row.id)}">${esc(data.labels.deleteEntry)}</button></div></details>`;
     }).join('');
     const chartData=filtered;
     const factorsChart=lineSvg(chartData,factorKeys.map(key=>({label:data.labels.factorMap[key],get:item=>item.entry_count?n(item.factor_score_sums?.[key])/n(item.entry_count):0})),2);
     const comparisonValues=factorKeys.map(key=>total?filtered.reduce((sum,row)=>sum+n(row.factor_score_sums?.[key]),0)/total:0);
-    const comparisonChart=total?barSvg(factorKeys.map(key=>data.labels.factorMap[key]),comparisonValues,2):`<div class="fa-chart-empty">${esc(data.labels.noData)}</div>`;
+    const comparisonChart=total?barChart(factorKeys.map(key=>data.labels.factorMap[key]),comparisonValues,2):`<div class="fa-chart-empty">${esc(data.labels.noData)}</div>`;
     contentEl.innerHTML=`<div class="fa-eyebrow">${esc(data.labels.eyebrow)}</div><h2 class="fa-title">${esc(data.labels.historyTitle)}</h2><p class="fa-copy">${esc(data.labels.historyIntro)}</p>`+consentPanel(consent)+`<div class="fa-warning">${esc(data.labels.browserPrivacyNote)} ${esc(data.labels.retentionNotice)}</div>`+
       `<div class="fa-toolbar"><label for="fa-period">${esc(data.labels.periodFilter)}</label><select id="fa-period" class="fa-select" data-role="period"><option value="7" ${days===7?'selected':''}>${esc(data.labels.last7)}</option><option value="30" ${days===30?'selected':''}>${esc(data.labels.last30)}</option></select><button class="fa-button" data-action="export">${esc(data.labels.exportCsv)}</button><button class="fa-button fa-button-danger" data-action="clear">${esc(data.labels.clearAll)}</button></div>`+
       (total?`<div class="fa-metrics">${metric(data.labels.metricEntries,total,data.labels.periodStats)}${metric(data.labels.metricAverage,average,data.labels.weightedAverage)}${metric(data.labels.commonCategory,common,data.labels.categoryCaption)}${metric(data.labels.topFactor,factorMax.toFixed(1)+'/2',topFactors)}</div>`:`<div class="fa-empty"><div class="fa-empty-icon">🌿</div><div class="fa-empty-title">${esc(data.labels.noRecordsTitle)}</div><p class="fa-empty-copy">${esc(data.labels.noRecordsBody)}</p></div>`)+
-      `<div class="fa-chart-grid"><div class="fa-chart-card"><h4 class="fa-chart-title">${esc(data.labels.distributionRing)}</h4>${donut(counts,[data.labels.levels.lower,data.labels.levels.moderate,data.labels.levels.frequent],total,['#8CBDB6','#E2C58A','#167C80'])}</div><div class="fa-chart-card"><h4 class="fa-chart-title">${esc(data.labels.trendHeading)}</h4>${lineSvg(chartData,[{label:data.labels.fatigueScore,get:item=>item.entry_count?n(item.fatigue_score_sum)/n(item.entry_count):0}],4)}</div></div>`+
-      `<div class="fa-chart-grid"><div class="fa-chart-card"><h4 class="fa-chart-title">${esc(data.labels.factorComparison)}</h4>${comparisonChart}</div><div class="fa-chart-card"><h4 class="fa-chart-title">${esc(data.labels.factorTrend)}</h4>${factorsChart}<p class="fa-note">${esc(data.labels.factorHint)}</p></div></div>`+
+      `<div class="fa-chart-grid"><div class="fa-chart-card"><h3 class="fa-chart-title">${esc(data.labels.distributionRing)}</h3>${donut(counts,[data.labels.levels.lower,data.labels.levels.moderate,data.labels.levels.frequent],total,['var(--fa-chart-2)','var(--fa-chart-3)','var(--fa-chart-1)'])}<p class="fa-note">${esc(data.labels.chartSampleNote.replace('{entries}',String(total)).replace('{days}',String(filtered.length)))}</p></div><div class="fa-chart-card"><h3 class="fa-chart-title">${esc(data.labels.trendHeading)}</h3>${lineSvg(chartData,[{label:data.labels.fatigueScore,get:item=>item.entry_count?n(item.fatigue_score_sum)/n(item.entry_count):0}],4)}<p class="fa-note">${esc(data.labels.chartSampleNote.replace('{entries}',String(total)).replace('{days}',String(filtered.length)))}</p></div></div>`+
+      `<div class="fa-chart-grid"><div class="fa-chart-card"><h3 class="fa-chart-title">${esc(data.labels.factorComparison)}</h3>${comparisonChart}</div><div class="fa-chart-card"><h3 class="fa-chart-title">${esc(data.labels.factorTrend)}</h3>${factorsChart}<p class="fa-note">${esc(data.labels.factorHint)}</p></div></div>`+
       `<h3 class="fa-section-title">${esc(data.labels.recentEntries)} <span class="fa-metric-note">(${esc(visibleRecords.length)})</span></h3><div class="fa-records">${recordHtml||`<div class="fa-empty"><div class="fa-empty-copy">${esc(data.labels.noRecentDetails)}</div></div>`}</div>`+
       `<p class="fa-note">${esc(data.labels.detailsRetention)}</p>`;
     const periodEl=root.querySelector('[data-role="period"]');
@@ -493,7 +582,9 @@ export default function(component) {
     try {
       if(action==='enable-saving') {
         await setConsent(true);
-        if (data.mode==='overview' && data.record) {
+        // F-10: enabling consent from either Overview or History saves the
+        // current unsaved check-in exactly once (saveRecord is idempotent).
+        if (data.record) {
           const saved=await saveRecord(data.record);
           if (saved) setTriggerValue('saved', data.record.id);
         }
@@ -524,9 +615,13 @@ export default function(component) {
       db=await openDatabase();
       await pruneExpired();
       const consent = await getConsent();
-      if (consent && data.mode==='overview' && data.record) {
-        const saved=await saveRecord(data.record);
-        if (saved) setTriggerValue('saved', data.record.id);
+      if (data.record) {
+        if (consent) {
+          const saved=await saveRecord(data.record);
+          if (saved) setTriggerValue('saved', data.record.id);
+        } else if (data.mode==='overview') {
+          setTriggerValue('not_saved', data.record.id);
+        }
       }
       await refresh();
     } catch(error) { showError(error); }
@@ -599,7 +694,7 @@ def build_browser_labels(language: str) -> dict[str, Any]:
             "detailsRetention": "Подробные ответы доступны за последние 7 дней. Более старые записи остаются только в дневных сводках.",
             "browserPrivacyNote": "История хранится в IndexedDB этого браузера и не записывается в общую базу приложения. Она не синхронизируется с другими браузерами или устройствами. Другие люди с доступом к этому профилю браузера могут увидеть записи. Очистка данных браузера может удалить историю.",
             "consentTitle": "Сохранять историю в этом браузере?",
-            "consentBody": "По желанию можно сохранять заполнения в этом профиле браузера, чтобы видеть личную историю при следующих посещениях. Аккаунт не нужен. Подробные ответы хранятся до 7 дней, дневные сводки — до 30 дней.",
+            "consentBody": "По желанию можно сохранять заполнения в этом профиле браузера, чтобы видеть личную историю при следующих посещениях. Аккаунт не нужен. Если вы включите историю, текущее несохранённое заполнение (если оно есть) будет сохранено один раз, а также будут сохраняться будущие подходящие заполнения. Подробные ответы хранятся до 7 дней, дневные сводки — до 30 дней.",
             "consentAccept": "Включить историю",
             "consentEnabled": "Сохранение включено в этом браузере",
             "consentDisable": "Выключить сохранение",
@@ -646,7 +741,7 @@ def build_browser_labels(language: str) -> dict[str, Any]:
             "detailsRetention": "Detailed answers are available for the last 7 days. Older entries remain only in daily summaries.",
             "browserPrivacyNote": "History is stored in this browser's IndexedDB and is not written to the app's shared database. It does not sync to another browser or device. Anyone with access to this browser profile may see its history. Clearing browser data may delete it.",
             "consentTitle": "Save history in this browser?",
-            "consentBody": "You can optionally save check-ins in this browser profile and revisit your personal history later. No account is needed. Detailed answers are kept for up to 7 days and daily summaries for up to 30 days.",
+            "consentBody": "You can optionally save check-ins in this browser profile and revisit your personal history later. No account is needed. If you enable history, the current unsaved check-in (if any) will be saved once, and future eligible check-ins will also be saved. Detailed answers are kept for up to 7 days and daily summaries for up to 30 days.",
             "consentAccept": "Enable browser history",
             "consentEnabled": "Saving is enabled in this browser",
             "consentDisable": "Turn off saving",
@@ -665,6 +760,9 @@ def build_browser_labels(language: str) -> dict[str, Any]:
 
     labels["recommendationTitles"] = {key: str(value) for key, value in text["recommendation_titles"].items()}
     labels["recommendationTexts"] = {key: str(value) for key, value in text["recommendation_text"].items()}
+    labels["recommendationFirstSteps"] = {key: str(value) for key, value in text["recommendation_first_steps"].items()}
+    labels["recommendationStepLabel"] = str(text["recommendation_step_label"])
+    labels["chartSampleNote"] = str(text["chart_sample_note"])
     labels["trendInsufficient"] = labels.get("trendInsufficient", text.get("trend_insufficient", "At least two days are needed to show a trend."))
     labels["levels"] = {key: str(value) for key, value in text["fatigue_levels"].items()}
     labels["factorMap"] = {
@@ -685,21 +783,32 @@ def build_browser_labels(language: str) -> dict[str, Any]:
 
 def render_browser_overview(language: str, record: dict[str, Any] | None = None, theme: str = "light") -> None:
     """Render the client-side overview and optionally persist one result."""
-    payload = {"mode": "overview", "labels": build_browser_labels(language), "locale": language, "record": record, "theme": theme}
+    payload = {"mode": "overview", "lang": language, "labels": build_browser_labels(language), "locale": language, "record": record, "theme": theme}
     _get_component()(
         data=payload,
         key="fatigue_browser_overview",
         on_saved_change=_on_saved,
+        on_not_saved_change=_on_not_saved,
         on_consent_updated_change=lambda: None,
     )
 
 
-def render_browser_history(language: str, theme: str = "light") -> None:
-    """Render local IndexedDB history entirely in the visitor's browser."""
-    payload = {"mode": "history", "labels": build_browser_labels(language), "locale": language, "theme": theme}
+def render_browser_history(
+    language: str,
+    record: dict[str, Any] | None = None,
+    theme: str = "light",
+) -> None:
+    """Render local IndexedDB history entirely in the visitor's browser.
+
+    ``record`` is the current unsaved check-in, if any. Passing it here lets the
+    same consent action save it exactly once whether the visitor enables browser
+    history from Overview or from History.
+    """
+    payload = {"mode": "history", "lang": language, "labels": build_browser_labels(language), "locale": language, "record": record, "theme": theme}
     _get_component()(
         data=payload,
         key="fatigue_browser_history",
+        on_saved_change=_on_saved,
         on_consent_updated_change=lambda: None,
     )
 
@@ -709,6 +818,14 @@ def _on_saved() -> None:
     entry_id = st.session_state.get("latest_entry_id")
     if entry_id:
         st.session_state["browser_saved_entry_id"] = entry_id
+        st.session_state.pop("browser_save_skipped_entry_id", None)
         chosen_id = st.session_state.get("chosen_next_step")
         if chosen_id:
             st.session_state["browser_saved_next_step_id"] = chosen_id
+
+
+def _on_not_saved() -> None:
+    """Record that saving was intentionally skipped because history is off."""
+    entry_id = st.session_state.get("latest_entry_id")
+    if entry_id:
+        st.session_state["browser_save_skipped_entry_id"] = entry_id

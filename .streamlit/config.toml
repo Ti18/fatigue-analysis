@@ -11,5 +11,8 @@ chartCategoricalColors = ["#167C80", "#8CBDB6", "#E2C58A", "#64845A", "#52685F"]
 headless = true
 enableStaticServing = true
 
+[client]
+toolbarMode = "viewer"
+
 [browser]
 gatherUsageStats = false

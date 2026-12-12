@@ -38,14 +38,14 @@ def test_historical_records_are_not_sent_back_to_python():
 
 def test_streamlit_version_supports_components_v2():
     requirements = REQUIREMENTS.read_text(encoding="utf-8")
-    assert re.search(r"streamlit>=1\.56", requirements)
+    assert re.search(r"streamlit>=1\.68(?:\.0)?", requirements)
 
 
 def test_main_uses_browser_history_and_not_sqlite_history():
     source = APP.read_text(encoding="utf-8")
     main = source.split("def main() -> None:", 1)[1]
     assert "render_browser_overview(language" in main
-    assert "render_browser_history(language, theme=theme)" in main
+    assert "render_browser_history(language, record=record_to_save, theme=theme)" in main
     assert "render_history_unavailable(" not in main
     assert "get_submissions_since(" not in main
     assert "save_submission(" not in main
@@ -68,7 +68,9 @@ def test_overview_exposes_the_recommendation_library_and_real_data_charts():
     source = COMPONENT.read_text(encoding="utf-8")
     assert "function recommendationLibraryHtml()" in source
     assert "recommendationTexts" in source
-    assert "function barSvg(labels, values, maxValue=2)" in source
+    assert "function barChart(labels, values, maxValue=2)" in source
+    assert 'class="fa-bar-row"' in source
+    assert "overflow-wrap:anywhere" in source
     assert "factorSeries" in source
     assert "sortedSummaries.length>=2" in source
 
@@ -81,3 +83,51 @@ def test_next_step_preview_is_not_rendered_before_confirmation():
     assert 'st.session_state.pop("chosen_next_step", None)' in result_section
     assert 'st.session_state["chosen_next_step"] = selected_id' in result_section
 
+
+
+def test_indexeddb_clear_is_atomic_and_preserves_history_consent():
+    source = COMPONENT.read_text(encoding="utf-8")
+    clear_body = source.split("async function clearAll()", 1)[1].split("async function previousVisit", 1)[0]
+    assert "db.transaction(['entries','summaries','meta'], 'readwrite')" in clear_body
+    assert "tx.objectStore('entries').clear()" in clear_body
+    assert "tx.objectStore('summaries').clear()" in clear_body
+    assert "tx.objectStore('meta').delete('lastVisitAt')" in clear_body
+    assert "historyConsent" in clear_body
+    assert "await done" in clear_body
+
+
+def test_new_records_store_their_original_browser_local_summary_date():
+    source = COMPONENT.read_text(encoding="utf-8")
+    save_body = source.split("async function saveRecord(record)", 1)[1].split("async function deleteRecord", 1)[0]
+    delete_body = source.split("async function deleteRecord(id)", 1)[1].split("async function clearAll", 1)[0]
+    assert "const summaryDate = record.summary_date || localDate(createdAt)" in save_body
+    assert "const savedRecord = {...record, summary_date:summaryDate}" in save_body
+    assert "record.summary_date || localDate(new Date(record.created_at))" in delete_body
+    assert "saved=true;" in save_body  # Existing idempotency key is still acknowledged.
+
+
+def test_processing_notice_discloses_streamlit_server_processing_in_both_languages():
+    from ui.translations import TEXT
+
+    assert "Streamlit" in TEXT["ru"]["processing_notice"]
+    assert "IndexedDB" in TEXT["ru"]["processing_notice"]
+    assert "Streamlit" in TEXT["en"]["processing_notice"]
+    assert "IndexedDB" in TEXT["en"]["processing_notice"]
+
+
+def test_browser_component_has_themes_from_the_shared_design_tokens():
+    source = COMPONENT.read_text(encoding="utf-8")
+    assert "--fa-bg:#F4F7F2" in source
+    assert "--fa-ink:#20352F" in source
+    assert "--fa-muted:#52685F" in source
+    assert "--fa-bg:#14221F" in source
+    assert "--fa-ink:#EDF5F0" in source
+    assert "prefers-reduced-motion:reduce" in source
+
+
+def test_ci_targets_python_314_and_installs_browser_test_dependencies():
+    workflow = (ROOT / ".github" / "workflows" / "tests.yml").read_text(encoding="utf-8")
+    dev_requirements = (ROOT / "requirements-dev.txt").read_text(encoding="utf-8")
+    assert '"3.14"' in workflow
+    assert "playwright install" in workflow
+    assert "playwright" in dev_requirements
